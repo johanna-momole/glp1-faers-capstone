@@ -1,0 +1,34 @@
+# Core data + database
+psycopg2-binary>=2.9
+pandas>=2.0
+numpy>=1.26
+
+# Data loading
+requests>=2.31
+python-dotenv>=1.0
+
+# Drug name fuzzy matching
+rapidfuzz>=3.0
+
+# Configuration
+pyyaml>=6.0
+
+# Analysis and statistics
+scipy>=1.11
+statsmodels>=0.14
+
+# Visualization
+matplotlib>=3.7
+seaborn>=0.13
+plotly>=5.18
+
+# Notebooks
+jupyterlab>=4.0
+ipykernel>=6.0
+
+# Reporting (optional Quarto integration)
+# quarto is installed separately: https://quarto.org/docs/get-started/
+
+# Development / linting
+black>=24.0
+ruff>=0.3

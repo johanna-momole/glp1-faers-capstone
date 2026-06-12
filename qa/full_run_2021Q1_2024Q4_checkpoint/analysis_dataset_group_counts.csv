@@ -1,0 +1,8 @@
+group,column,n_flagged
+gi,grp_gi,873639
+pancreatitis,grp_pancreatitis,20660
+gallbladder,grp_gallbladder,20852
+hypoglycemia,grp_hypoglycemia,84961
+renal,grp_renal,157287
+psychiatric,grp_psychiatric,324003
+cardiovascular,grp_cardiovascular,291304

@@ -1,0 +1,4 @@
+stratum,n_glp1_cases_with_suicidality,n_glp1_cases_without,n_nonglp1_cases_with,n_nonglp1_cases_without,ror,ci_lower,ci_upper,p_value,signal_ci
+overall,860,157778,47717,5827710,0.6657,0.6222,0.7123,0.0,False
+female,533,94774,25418,2863180,0.6335,0.5813,0.6904,0.0,False
+male,260,46146,17567,2094565,0.6718,0.5942,0.7596,0.0,False

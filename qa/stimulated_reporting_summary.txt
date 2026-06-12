@@ -1,0 +1,36 @@
+Stimulated Reporting Diagnostic — Summary
+=======================================================
+
+GLP-1 quarterly case counts and consumer reporter %:
+Quarter     GLP1_Total      HP   Consumer  %Consumer
+-------------------------------------------------------
+2021Q1           6,252   1,547      4,486      71.8%
+2021Q2           5,281   1,285      3,789      71.7%
+2021Q3           6,653   1,620      4,907      73.8%
+2021Q4           5,127   1,345      3,711      72.4%
+2022Q1           6,650   1,590      5,007      75.3%
+2022Q2           5,759   1,187      4,527      78.6%
+2022Q3           6,993   1,524      5,404      77.3%
+2022Q4           6,278   1,281      4,934      78.6%
+2023Q1          10,041   2,133      7,859      78.3%
+2023Q2           8,432   1,697      6,648      78.8%
+2023Q3          12,468   2,303     10,087      80.9%
+2023Q4           9,393   1,926      7,402      78.8%
+2024Q1          20,766   3,302     17,401      83.8%
+2024Q2          13,037   2,369     10,594      81.3%
+2024Q3          19,330   3,272     15,869      82.1%
+2024Q4          16,178   3,112     12,314      76.1%
+
+Average GLP-1 cases/quarter 2021-2022: 6,124
+Average GLP-1 cases/quarter 2023-2024: 13,706
+Surge factor (late/early):             2.2x
+
+Average consumer % 2021-2022: 74.9%
+Average consumer % 2023-2024: 80.0%
+
+Interpretation note:
+  A rising consumer % alongside volume surge is consistent with
+  notoriety/stimulated reporting (media attention, social media).
+  A stable or declining consumer % suggests provider-driven uptake.
+  Either pattern should be discussed as a FAERS limitation.
+  These diagnostics do not distinguish true signal from reporting artifact.

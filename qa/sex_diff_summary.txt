@@ -1,0 +1,36 @@
+Sex Difference Test — Summary
+============================================================
+
+PTs in female ROR output:               2,901
+PTs in male ROR output:                 2,186
+Jointly evaluable (n_exposed >= 3 each): 1,829
+BH-significant sex difference:           244
+
+Signal classification counts
+------------------------------------------------------------
+
+Jointly tested in both strata:
+  shared                       :   210
+  female-dominant              :    10
+  male-dominant                :    56
+  female-only-tested           :    83
+  male-only-tested             :   103
+  neither (not a signal either):  1367
+
+Not jointly evaluable (one stratum below count threshold or absent):
+  female-only-not-evaluable    :   150
+  male-only-not-evaluable      :   116
+
+Classification definitions
+------------------------------------------------------------
+  shared               : BH-signal in both; no significant sex difference
+  female-dominant      : BH-signal in both; bh_p_sex_diff < 0.05; ROR_F > ROR_M
+  male-dominant        : BH-signal in both; bh_p_sex_diff < 0.05; ROR_M > ROR_F
+  female-only-tested   : Tested in both; signal only in female stratum
+  male-only-tested     : Tested in both; signal only in male stratum
+  female-only-not-evaluable : Female signal; male stratum not evaluable
+  male-only-not-evaluable   : Male signal; female stratum not evaluable
+
+Note: female/male-only-not-evaluable categories cannot exclude the
+possibility that a signal exists in the unevaluable stratum. Present
+these with explicit caveats in manuscripts and presentations.

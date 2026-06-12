@@ -1,0 +1,128 @@
+# =============================================================================
+# GLP-1 Drug Dictionary
+# =============================================================================
+# Purpose: Canonical mapping of FAERS drug name strings to standardized
+#          molecule and class labels.
+#
+# Matching strategy:
+#   1. Exact uppercase match against drugname_std (primary)
+#   2. Fuzzy match (rapidfuzz, score >= 90) for review candidates
+#   3. Manual review of fuzzy candidates before inclusion
+#
+# Rules:
+#   - All entries are UPPERCASE (FAERS drug names are stored uppercase)
+#   - brand_names and variants lists include known FAERS naming artifacts
+#   - Entries are conservative: add only after confirming in actual FAERS data
+#   - Tirzepatide is included as a dual GIP/GLP-1 agonist per project scope
+#
+# Maintenance:
+#   - Review unmatched_drugs.csv after each data load
+#   - Add confirmed variants here with a comment
+#   - Update mapping_version when modified
+#
+# mapping_version: 2026-03-01
+# =============================================================================
+
+molecules:
+
+  - molecule: semaglutide
+    class: glp1
+    brand_names:
+      - OZEMPIC
+      - WEGOVY
+      - RYBELSUS
+    generic_variants:
+      - SEMAGLUTIDE
+      - SEMAGLUTIDE SODIUM
+      - SEMAGLUTIDE (BASE)
+      - SEMAGLUTIDE OZEMPIC
+      - SEMAGLUTIDE WEGOVY
+      - SEMAGLUTIDE [OZEMPIC]
+      - SEMAGLUTIDE [WEGOVY]
+      - SEMAGLUTIDE [RYBELSUS]
+      - SEMAGLUTIDE, RECOMBINANT
+      - OZEMPIC (SEMAGLUTIDE)
+      - WEGOVY (SEMAGLUTIDE)
+      - RYBELSUS (SEMAGLUTIDE)
+    notes: >
+      Semaglutide is marketed as Ozempic (T2DM), Wegovy (obesity),
+      and Rybelsus (oral). FAERS entries may conflate brand and generic names.
+
+  - molecule: liraglutide
+    class: glp1
+    brand_names:
+      - VICTOZA
+      - SAXENDA
+    generic_variants:
+      - LIRAGLUTIDE
+      - LIRAGLUTIDE SODIUM
+      - LIRAGLUTIDE (BASE)
+      - VICTOZA (LIRAGLUTIDE)
+      - SAXENDA (LIRAGLUTIDE)
+      - LIRAGLUTIDE [VICTOZA]
+      - LIRAGLUTIDE [SAXENDA]
+    notes: >
+      Victoza (T2DM) and Saxenda (obesity). Same molecule, different indications.
+
+  - molecule: dulaglutide
+    class: glp1
+    brand_names:
+      - TRULICITY
+    generic_variants:
+      - DULAGLUTIDE
+      - DULAGLUTIDE SODIUM
+      - TRULICITY (DULAGLUTIDE)
+      - DULAGLUTIDE [TRULICITY]
+    notes: Weekly injectable GLP-1 RA.
+
+  - molecule: exenatide
+    class: glp1
+    brand_names:
+      - BYETTA
+      - BYDUREON
+      - BYDUREON BCISE
+    generic_variants:
+      - EXENATIDE
+      - EXENATIDE ACETATE
+      - EXENATIDE ER
+      - EXENATIDE EXTENDED-RELEASE
+      - EXENATIDE EXTENDED RELEASE
+      - BYETTA (EXENATIDE)
+      - BYDUREON (EXENATIDE)
+      - BYDUREON BCISE (EXENATIDE)
+      - EXENATIDE [BYETTA]
+      - EXENATIDE [BYDUREON]
+    notes: >
+      Byetta (twice-daily) and Bydureon/Bydureon BCISE (weekly ER formulation).
+
+  - molecule: tirzepatide
+    class: glp1_gip  # dual GIP/GLP-1; included per project scope
+    brand_names:
+      - MOUNJARO
+      - ZEPBOUND
+    generic_variants:
+      - TIRZEPATIDE
+      - MOUNJARO (TIRZEPATIDE)
+      - ZEPBOUND (TIRZEPATIDE)
+      - TIRZEPATIDE [MOUNJARO]
+      - TIRZEPATIDE [ZEPBOUND]
+    notes: >
+      Dual GIP/GLP-1 agonist. Mounjaro (T2DM), Zepbound (obesity).
+      Included in project scope with appropriate sensitivity analysis flag.
+
+# =============================================================================
+# Exclusions (do not classify as GLP-1 even if fuzzy-matched)
+# =============================================================================
+# These terms have been reviewed and confirmed non-GLP-1.
+exclusions:
+  - SITAGLIPTIN    # DPP-4 inhibitor, not GLP-1 RA
+  - SAXAGLIPTIN    # DPP-4 inhibitor
+  - ALOGLIPTIN     # DPP-4 inhibitor
+  - LINAGLIPTIN    # DPP-4 inhibitor
+  - METFORMIN      # biguanide
+  - INSULIN        # insulin
+  - EMPAGLIFLOZIN  # SGLT-2 inhibitor
+  - DAPAGLIFLOZIN  # SGLT-2 inhibitor
+  - CANAGLIFLOZIN  # SGLT-2 inhibitor
+  - SODIUM         # generic chemistry suffix; fuzzy-matched to SEMAGLUTIDE SODIUM — false positive
+  - SOD            # abbreviation of sodium; belt-and-suspenders exclusion

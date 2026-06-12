@@ -1,0 +1,57 @@
+Suicidality Sub-Domain Analysis — Summary
+============================================================
+
+Scope
+-----
+This analysis isolates 8 PTs closely aligned with MedDRA SMQ
+'Suicide/self-injury' (SMQ 20000012) from the broader 22-PT
+project-defined psychiatric composite (grp_psychiatric).
+
+Sub-domain PTs:
+  - COMPLETED SUICIDE
+  - SELF-INJURIOUS BEHAVIOR
+  - SELF-INJURIOUS BEHAVIOUR
+  - SELF-INJURIOUS IDEATION
+  - SUICIDAL BEHAVIOR
+  - SUICIDAL BEHAVIOUR
+  - SUICIDAL IDEATION
+  - SUICIDE ATTEMPT
+
+Regulatory context: FDA evaluated suicidality signal for GLP-1
+class in 2023-2024. This sub-domain is the most defensible
+regulatory anchor within our psychiatric grouping.
+
+Cluster-level ROR (suicidality as a group)
+------------------------------------------------------------
+Stratum     n_exposed      ROR    CI_lo    CI_hi   Signal
+overall           860   0.6657   0.6222   0.7123    False
+female            533   0.6335   0.5813   0.6904    False
+male              260   0.6718   0.5942   0.7596    False
+
+PT-level signals (primary analysis, BH-adjusted)
+------------------------------------------------------------
+  [overall ] SELF-INJURIOUS IDEATION             ROR=  1.4757  n=   33  signal=False
+  [overall ] SUICIDAL IDEATION                   ROR=  1.4458  n=  692  signal=True
+  [overall ] SUICIDAL BEHAVIOUR                  ROR=  0.6232  n=   14  signal=False
+  [overall ] SUICIDE ATTEMPT                     ROR=  0.2776  n=  101  signal=False
+  [overall ] COMPLETED SUICIDE                   ROR=  0.1623  n=   61  signal=False
+  [female  ] SUICIDAL IDEATION                   ROR=  1.5303  n=  440  signal=True
+  [female  ] SELF-INJURIOUS IDEATION             ROR=  1.3324  n=   19  signal=False
+  [female  ] SUICIDAL BEHAVIOUR                  ROR=  0.7493  n=   10  signal=False
+  [female  ] SUICIDE ATTEMPT                     ROR=  0.2701  n=   63  signal=False
+  [female  ] COMPLETED SUICIDE                   ROR=   0.099  n=   23  signal=False
+  [male    ] SELF-INJURIOUS IDEATION             ROR=  1.7092  n=   12  signal=False
+  [male    ] SUICIDAL IDEATION                   ROR=  1.3063  n=  198  signal=True
+  [male    ] SUICIDAL BEHAVIOUR                  ROR=  0.5788  n=    4  signal=False
+  [male    ] COMPLETED SUICIDE                   ROR=   0.283  n=   37  signal=False
+  [male    ] SUICIDE ATTEMPT                     ROR=  0.2477  n=   27  signal=False
+
+Interpretation caution
+------------------------------------------------------------
+ROR < 1 for suicidality cluster is consistent with the FDA's
+2024 conclusion that GLP-1 therapies do not appear to increase
+suicidality risk at the population level. However, FAERS cannot
+establish or exclude causal relationships. This is a signal-
+detection finding only. The cluster-level ROR should be
+presented with explicit notation that it is SMQ-aligned but
+not an exact SMQ replication (no SMQ license in this project).

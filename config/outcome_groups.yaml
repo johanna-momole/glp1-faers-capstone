@@ -1,0 +1,201 @@
+# =============================================================================
+# Pre-Specified Clinical Outcome Groups
+# =============================================================================
+# Purpose: Map MedDRA Preferred Terms (PTs) to clinically coherent outcome
+#          groups for Layer B (pre-specified) analysis.
+#
+# Method:
+#   - Groups are based on clinical judgment + available SMQ guidance.
+#   - Where SMQ definitions exist and are accessible, they take precedence.
+#   - All PTs are uppercase to match harmonized pt_clean field.
+#   - This file is the source of truth for group flag columns in
+#     analysis_dataset (grp_* columns).
+#
+# IMPORTANT:
+#   - These groupings are hypothesis-generating and should not be interpreted
+#     as validated clinical endpoints.
+#   - The SMQ-inspired groupings are clinically motivated approximations;
+#     formal SMQ license required for exact SMQ membership.
+#   - Document any PT additions/removals with rationale in commit messages.
+#
+# version: 2026-03-01
+# =============================================================================
+
+groups:
+
+  gastrointestinal:
+    column: grp_gi
+    rationale: >
+      Major GI adverse events are a well-documented class effect of GLP-1
+      therapies. Includes nausea, vomiting, diarrhea, constipation, and
+      gastric/GI motility terms.
+    pts:
+      - NAUSEA
+      - VOMITING
+      - DIARRHOEA
+      - DIARRHEA
+      - CONSTIPATION
+      - ABDOMINAL PAIN
+      - ABDOMINAL PAIN UPPER
+      - ABDOMINAL PAIN LOWER
+      - ABDOMINAL DISCOMFORT
+      - ABDOMINAL DISTENSION
+      - DYSPEPSIA
+      - ERUCTATION
+      - FLATULENCE
+      - GASTROOESOPHAGEAL REFLUX DISEASE
+      - GASTROESOPHAGEAL REFLUX DISEASE
+      - GASTROPARESIS
+      - GASTROINTESTINAL MOTILITY DISORDER
+      - NAUSEA AND VOMITING
+      - RETCHING
+      - BLOATING
+      - UPPER ABDOMINAL DISCOMFORT
+
+  pancreatitis:
+    column: grp_pancreatitis
+    rationale: >
+      SMQ-inspired. Pancreatitis is a labeled risk for GLP-1 therapies;
+      FDA issued class labeling. Terms drawn from SMQ "Acute pancreatitis"
+      and "Pancreatitis" scope.
+    pts:
+      - PANCREATITIS
+      - PANCREATITIS ACUTE
+      - PANCREATITIS CHRONIC
+      - PANCREATITIS NECROTISING
+      - PANCREATITIS NECROTIZING
+      - PANCREATITIS RELAPSING
+      - PANCREATIC NECROSIS
+      - HAEMORRHAGIC PANCREATITIS
+      - HEMORRHAGIC PANCREATITIS
+      - LIPASE INCREASED
+      - AMYLASE INCREASED
+      - BLOOD AMYLASE INCREASED
+      - BLOOD LIPASE INCREASED
+
+  gallbladder:
+    column: grp_gallbladder
+    rationale: >
+      SMQ-inspired. Cholelithiasis and biliary events are associated with
+      GLP-1 class, particularly with rapid weight loss. Terms from SMQ
+      "Cholecystitis and cholelithiasis".
+    pts:
+      - CHOLELITHIASIS
+      - CHOLECYSTITIS
+      - CHOLECYSTITIS ACUTE
+      - CHOLECYSTITIS CHRONIC
+      - BILIARY COLIC
+      - BILIARY TRACT DISORDER
+      - BILE DUCT STONE
+      - CHOLEDOCHOLITHIASIS
+      - CHOLESTASIS
+      - CHOLESTATIC HEPATITIS
+      - GALLBLADDER DISORDER
+      - GALLBLADDER ENLARGEMENT
+      - GALLBLADDER PAIN
+      - CHOLEDOCHITIS
+      - BILE DUCT OBSTRUCTION
+      - BILIARY DYSKINESIA
+
+  hypoglycemia:
+    column: grp_hypoglycemia
+    rationale: >
+      Hypoglycemia is a known risk, particularly with concomitant insulin or
+      sulfonylurea use. Includes symptomatic and laboratory-defined terms.
+    pts:
+      - HYPOGLYCAEMIA
+      - HYPOGLYCEMIA
+      - BLOOD GLUCOSE DECREASED
+      - BLOOD GLUCOSE ABNORMAL
+      - HYPOGLYCAEMIC UNCONSCIOUSNESS
+      - HYPOGLYCEMIC UNCONSCIOUSNESS
+      - HYPOGLYCAEMIC COMA
+      - HYPOGLYCEMIC COMA
+      - LOSS OF CONSCIOUSNESS
+      - SYNCOPE
+      - PRESYNCOPE
+      - HYPOGLYCAEMIC SEIZURE
+      - HYPOGLYCEMIC SEIZURE
+      - NEUROGLYCOPENIA
+      - REACTIVE HYPOGLYCAEMIA
+      - REACTIVE HYPOGLYCEMIA
+
+  renal:
+    column: grp_renal
+    rationale: >
+      Acute kidney injury cases have been reported with GLP-1 therapy,
+      potentially mediated via volume depletion from GI losses.
+    pts:
+      - ACUTE KIDNEY INJURY
+      - RENAL FAILURE
+      - RENAL FAILURE ACUTE
+      - RENAL IMPAIRMENT
+      - BLOOD CREATININE INCREASED
+      - GLOMERULAR FILTRATION RATE DECREASED
+      - PROTEINURIA
+      - RENAL TUBULAR DISORDER
+      - RENAL INJURY
+      - NEPHROPATHY
+      - AZOTAEMIA
+      - AZOTEMIA
+      - OLIGURIA
+      - ANURIA
+      - CHREATININE RENAL CLEARANCE DECREASED
+
+  psychiatric:
+    column: grp_psychiatric
+    rationale: >
+      Emerging signal area; FDA evaluated suicidality signal for GLP-1 class.
+      SMQ-inspired grouping for mood, suicidality, and self-harm terms.
+    pts:
+      - DEPRESSION
+      - DEPRESSED MOOD
+      - MAJOR DEPRESSION
+      - ANXIETY
+      - SUICIDAL IDEATION
+      - SUICIDAL BEHAVIOUR
+      - SUICIDAL BEHAVIOR
+      - COMPLETED SUICIDE
+      - SUICIDE ATTEMPT
+      - SELF-INJURIOUS BEHAVIOUR
+      - SELF-INJURIOUS BEHAVIOR
+      - SELF-INJURIOUS IDEATION
+      - MOOD ALTERED
+      - MOOD DISORDER
+      - AFFECT LABILITY
+      - EMOTIONAL DISORDER
+      - PSYCHIATRIC SYMPTOM
+      - PANIC ATTACK
+      - INSOMNIA
+      - SLEEP DISORDER
+      - AGGRESSION
+      - IRRITABILITY
+
+  cardiovascular:
+    column: grp_cardiovascular
+    rationale: >
+      Exploratory; cardiovascular outcomes are relevant to the GLP-1
+      therapeutic context. Note: most CV benefit signals would require
+      controlled trials for confirmation.
+    pts:
+      - MYOCARDIAL INFARCTION
+      - ACUTE MYOCARDIAL INFARCTION
+      - CARDIAC ARREST
+      - HEART FAILURE
+      - CONGESTIVE HEART FAILURE
+      - ATRIAL FIBRILLATION
+      - TACHYCARDIA
+      - VENTRICULAR TACHYCARDIA
+      - PALPITATIONS
+      - HYPERTENSION
+      - HYPOTENSION
+      - ORTHOSTATIC HYPOTENSION
+      - STROKE
+      - ISCHAEMIC STROKE
+      - ISCHEMIC STROKE
+      - TRANSIENT ISCHAEMIC ATTACK
+      - TRANSIENT ISCHEMIC ATTACK
+      - DEEP VEIN THROMBOSIS
+      - PULMONARY EMBOLISM
+      - PERIPHERAL ARTERIAL OCCLUSIVE DISEASE
+      - ANGINA PECTORIS

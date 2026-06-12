@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:15
+    container_name: faers_glp1_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: faers_glp1
+      POSTGRES_USER: faers_user
+      POSTGRES_PASSWORD: faers_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d:ro
+
+volumes:
+  pgdata:

@@ -1,0 +1,9 @@
+stratum,n_pts_evaluated,n_signals_raw,n_signals_bh
+dulaglutide,305,139,133
+exenatide,75,54,54
+female,1071,304,280
+liraglutide,376,165,147
+male,483,192,181
+overall,1264,355,324
+semaglutide,873,325,291
+tirzepatide,486,121,115
